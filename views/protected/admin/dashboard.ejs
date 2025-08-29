@@ -1,0 +1,110 @@
+<%- include('../../partials/header') %>
+
+<main class="flex min-h-screen">
+  <!-- Sidebar -->
+  <aside class="hidden lg:flex flex-col w-64 bg-[#0d0d0d] border-r border-[#1e1e1e]">
+    <div class="px-6 py-6 flex justify-center">
+      <img src="<%= user.profilePic %>" alt="Profile Picture"
+           class="w-20 h-20 object-cover rounded-full border-2 border-[#ef9b05]">
+    </div>
+    <div class="px-6 text-lg font-bold tracking-wide text-white mb-4">
+      <i class="fas fa-user-shield mr-2 text-[#ef9b05]"></i> Admin Panel
+    </div>
+    <nav class="flex-1 px-4 space-y-2 text-sm text-gray-300">
+      <a href="/admin/dashboard" class="flex items-center px-4 py-2 rounded hover:bg-[#1a1a1a]">
+        <i class="fas fa-chart-line mr-3 text-[#ef9b05]"></i> Dashboard
+      </a>
+       <a href="/products/my" class="flex items-center px-4 py-2 rounded hover:bg-[#1a1a1a]">
+        <i class="fas fa-box mr-3 text-[#ef9b05]"></i> My Products
+      </a>
+      <a href="/products/create" class="flex items-center px-4 py-2 rounded hover:bg-[#1a1a1a]">
+        <i class="fas fa-plus mr-3 text-[#ef9b05]"></i> Add Products
+      </a>
+      <a href="/admin/orders" class="flex items-center px-4 py-2 rounded hover:bg-[#1a1a1a]">
+        <i class="fas fa-receipt mr-3 text-[#ef9b05]"></i> Manage Orders
+      </a>
+      <a href="/admin/users" class="flex items-center px-4 py-2 rounded hover:bg-[#1a1a1a]">
+        <i class="fas fa-users mr-3 text-[#ef9b05]"></i> Users
+      </a>
+      <a href="/profile" class="flex items-center px-4 py-2 rounded hover:bg-[#1a1a1a]">
+        <i class="fas fa-cog mr-3 text-[#ef9b05]"></i> Settings
+      </a>
+    </nav>
+    <div class="px-6 py-4 mt-auto">
+      <a href="/logout" class="flex items-center text-red-500 hover:text-red-600">
+        <i class="fas fa-sign-out-alt mr-2"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Section -->
+  <section class="flex-1 p-6 bg-[#0e0e0e] text-white">
+    <h1 class="text-3xl font-semibold mb-6">Welcome back, <%= user.name %>!</h1>
+
+    <!-- Stat Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+      <% const revenue = stats.revenue?.toLocaleString('en-NG') || 0 %>
+      <div class="bg-[#1a1a1a] border border-[#2c2c2c] rounded-xl p-6 shadow-lg">
+        <p class="text-xs uppercase text-gray-400">Total Products</p>
+        <h2 class="text-3xl font-bold text-[#ef9b05]"><%= stats.products %></h2>
+      </div>
+      <div class="bg-[#1a1a1a] border border-[#2c2c2c] rounded-xl p-6 shadow-lg">
+        <p class="text-xs uppercase text-gray-400">Orders</p>
+        <h2 class="text-3xl font-bold text-[#ef9b05]"><%= stats.orders %></h2>
+      </div>
+      <div class="bg-[#1a1a1a] border border-[#2c2c2c] rounded-xl p-6 shadow-lg">
+        <p class="text-xs uppercase text-gray-400">Revenue</p>
+        <h2 class="text-3xl font-bold text-[#ef9b05]">₦<%= revenue %></h2>
+      </div>
+      <div class="bg-[#1a1a1a] border border-[#2c2c2c] rounded-xl p-6 shadow-lg">
+        <p class="text-xs uppercase text-gray-400">Users</p>
+        <h2 class="text-3xl font-bold text-[#ef9b05]"><%= stats.users %></h2>
+      </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="mt-10 bg-[#1a1a1a] border border-[#2c2c2c] rounded-xl">
+      <div class="p-6 border-b border-[#2c2c2c]">
+        <h2 class="text-xl font-semibold text-[#ef9b05]">Recent Orders</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead class="bg-[#222] text-gray-300 text-left">
+            <tr>
+              <th class="px-6 py-3 font-medium">Order ID</th>
+              <th class="px-6 py-3 font-medium">Customer</th>
+              <th class="px-6 py-3 font-medium">Amount</th>
+              <th class="px-6 py-3 font-medium">Status</th>
+              <th class="px-6 py-3 font-medium">Date</th>
+              <th class="px-6 py-3 font-medium">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% orders.forEach(order => { %>
+              <tr class="border-b border-[#2c2c2c] hover:bg-[#2a2a2a]">
+                <td class="px-6 py-3"><%= order._id %></td>
+                <td class="px-6 py-3"><%= order.buyerName %></td>
+                <td class="px-6 py-3">₦<%= order.total %></td>
+                <td class="px-6 py-3">
+                  <span class="px-2 py-1 rounded-full text-xs
+                    <% if (order.status === 'delivered') { %> bg-[#ef9b05]/20 text-[#ef9b05]
+                    <% } else if (order.status === 'pending') { %> bg-yellow-500/20 text-yellow-400
+                    <% } else if (order.status === 'shipped') { %> bg-blue-500/20 text-blue-400
+                    <% } else { %> bg-red-500/20 text-red-400 <% } %>">
+                    <%= order.status %>
+                  </span>
+                </td>
+                <td class="px-6 py-3"><%= new Date(order.createdAt).toLocaleDateString() %></td>
+                <td class="px-6 py-3">
+                  <a href="/admin/orders/<%= order._id %>" class="text-[#ef9b05] hover:underline">View</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../../partials/footer') %>

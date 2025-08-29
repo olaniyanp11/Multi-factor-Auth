@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title || "CampusMart" %></title>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/output.css">
+</head>
+
+<body class="min-h-screen bg-white text-gray-800 font-sans">
+<div class="w-full h-full">
+
+<!-- NAVBAR -->
+<nav class="bg-[#ef9b05] text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <a href="/" class="text-xl font-bold">FepShop</a>
+
+      <!-- Mobile Menu Toggle -->
+      <div class="md:hidden">
+        <button id="menuToggle" class="text-white focus:outline-none">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Desktop Menu -->
+ <!-- Desktop Menu -->
+<div class="hidden md:flex items-center gap-6 text-sm" id="desktopMenu">
+  <a href="/" class="hover:underline">Home</a>
+  <a href="/products/all" class="hover:underline">Products</a>
+
+  <% if (user) { %>
+    <a href="/cart" class="relative hover:underline">
+      <i class="fas fa-shopping-cart text-lg"></i>
+    </a>
+
+    <!-- Profile Info -->
+
+
+    <% if (user.role === 'admin') { %>
+      <a href="/admin/dashboard" class="hover:underline">Admin</a>
+    <% } else { %>
+      <a href="/dashboard" class="hover:underline">Dashboard</a>
+    <% } %>
+    <div class="flex items-center gap-2 border-l pl-4">
+
+        <img src="<%= user.profilePic || '/images/user/default.jpeg' %>" 
+           alt="Profile"
+           class="w-7 h-7 object-cover rounded-full border border-white shadow" />
+
+      <span class="text-sm font-medium text-white truncate max-w-[120px]"><%= user.name %></span>
+    </div>
+    <a href="/logout" class="text-red-50 p-2 px-7 rounded-2xl bg-red-600 hover:text-white">Logout</a>
+  <% } else { %>
+    <a href="/login" class="hover:underline">Login</a>
+  <% } %>
+</div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden flex flex-col md:hidden bg-[#ef9b05] text-sm px-6 py-4 space-y-4">
+    <a href="/" class="hover:underline">Home</a>
+    <a href="/products/all" class="hover:underline">Products</a>
+
+    <% if (user) { %>
+      <a href="/cart"><i class="fas fa-shopping-cart"></i> Cart</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/user/profile/edit">Profile</a>
+      <a href="/logout" class="text-red-500 hover:text-white">Logout</a>
+    <% } else { %>
+      <a href="/login">Login</a>
+    <% } %>
+  </div>
+</nav>
+
+<!-- Flash Messages -->
+<% if (typeof success_msg !== 'undefined' && success_msg.length > 0) { %>
+  <div class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[90%] max-w-md bg-green-500 text-white px-4 py-3 rounded shadow flex justify-between items-center mb-4">
+    <span><%= success_msg %></span>
+    <button onclick="this.parentElement.remove()" class="text-white font-bold">&times;</button>
+  </div>
+<% } %>
+
+<% if (typeof error_msg !== 'undefined' && error_msg.length > 0) { %>
+  <div class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[90%] max-w-md bg-red-500 text-white px-4 py-3 rounded shadow flex justify-between items-center mb-4">
+    <span><%= error_msg %></span>
+    <button onclick="this.parentElement.remove()" class="text-white font-bold">&times;</button>
+  </div>
+<% } %>
+
+<% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+  <div class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[90%] max-w-md bg-red-600 text-white px-4 py-3 rounded shadow mb-4">
+    <ul class="list-disc pl-5">
+      <% errors.forEach(function(error) { %>
+        <li><%= error %></li>
+      <% }); %>
+    </ul>
+    <button onclick="this.parentElement.remove()" class="text-white font-bold float-right mt-2">&times;</button>
+  </div>
+<% } %>
+
+<!-- Script to toggle mobile nav -->
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>

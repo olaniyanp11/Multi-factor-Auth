@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+
+<div class="min-h-screen flex flex-col md:flex-row bg-gray-900 text-gray-900">
+  <!-- Left: Image Section -->
+  <div class="md:w-1/2 bg-cover bg-center hidden md:block" style="background-image: url('/images/fam3.jpg');">
+    <!-- Add a fallback image or color if needed -->
+  </div>
+
+  <!-- Right: Login Form Section -->
+  <div class="flex flex-1 items-center justify-center px-6 py-12 bg-white">
+    <div class="w-full max-w-md space-y-6">
+      <h2 class="text-3xl font-bold text-center text-[#ef9b05]">Login to Your Account</h2>
+
+      <form id="loginForm" action="/login" method="POST" class="space-y-5">
+        <!-- Email -->
+        <div>
+          <label for="email" class="block mb-1 text-sm font-medium">Email</label>
+          <input 
+            type="email" 
+            name="email" 
+            id="email"
+            required 
+            placeholder="example@qmarket.com"
+            class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#ef9b05]" />
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="block mb-1 text-sm font-medium">Password</label>
+          <input 
+            type="password" 
+            name="password" 
+            id="password"
+            required 
+            placeholder="••••••••"
+            class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#ef9b05]" />
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          id="submitBtn"
+          type="submit" 
+          class="w-full bg-[#ef9b05] text-white font-semibold py-2 rounded-lg hover:bg-[#e38c02] transition">
+          Login
+        </button>
+
+        <!-- Loader -->
+        <div id="loader" class="hidden flex justify-center mt-4">
+          <div class="w-6 h-6 border-4 border-[#ef9b05] border-t-transparent rounded-full animate-spin"></div>
+        </div>
+      </form>
+
+      <!-- Register Link -->
+      <p class="text-sm text-center text-gray-500">
+        Don't have an account? 
+        <a href="/register" class="text-[#ef9b05] hover:underline">Register</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const loader = document.getElementById('loader');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', () => {
+    loader.classList.remove('hidden');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Logging in...';
+  });
+</script>
+
+<%- include('partials/footer') %>

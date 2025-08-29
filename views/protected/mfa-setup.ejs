@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<div class="min-h-screen flex flex-col md:flex-row bg-gray-100">
+  <!-- Left Column -->
+  <div class="md:w-1/2 flex items-center justify-center p-10 bg-[#ef9b05] text-white">
+    <div>
+      <h1 class="text-3xl font-bold mb-2">Multi-Factor Authentication</h1>
+      <p class="text-sm">Secure your account by scanning the QR code below with your authenticator app.</p>
+    </div>
+  </div>
+
+  <!-- Right Column -->
+  <div class="flex-1 flex items-center justify-center p-10 bg-white">
+    <div class="max-w-md w-full space-y-6">
+      <div class="text-center">
+        <h2 class="text-xl font-semibold text-gray-800">Scan QR Code</h2>
+        <p class="text-sm text-gray-500 mt-1">Use Google Authenticator, Authy, or similar apps</p>
+      </div>
+
+      <div class="flex justify-center">
+        <img src="<%= qr %>" alt="MFA QR Code" class="w-48 h-48 border border-gray-300 rounded" />
+      </div>
+
+      <div class="text-center">
+        <a href="/verify-mfa" class="inline-block bg-[#ef9b05] text-white px-6 py-2 rounded hover:bg-[#d88a04] transition">
+          Continue to Verification
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
